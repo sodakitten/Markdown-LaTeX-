@@ -3,80 +3,49 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Math Delimiter Converter (HTML, no-<dialog>)</title>
+<title>Math Delimiter Converter (HTML, 兼容版)</title>
 <style>
-  :root{
-    --bg:#0f172a; --card:#111827; --muted:#334155; --text:#e5e7eb; --accent:#22c55e; --warn:#ef4444; --btn:#1f2937;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
-  header{padding:18px 20px;border-bottom:1px solid #1e293b}
-  h1{margin:0 0 6px;font-size:18px}
-  .desc{opacity:.8;font-size:13px}
-  main{padding:14px 18px;display:grid;gap:14px}
-  .card{background:var(--card);border:1px solid #1f2937;border-radius:14px;padding:14px}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .row > *{margin:4px 0}
-  .btn{background:#0b1220;border:1px solid #263244;color:var(--text);padding:8px 12px;border-radius:10px;cursor:pointer}
-  .btn:hover{background:#0d1528}
-  .btn.primary{background:#0e1a2e;border-color:#2b5a3c}
-  .btn.green{background:#12301f;border-color:#255f3f;color:#c7f9cc}
-  .btn.red{background:#2a1111;border-color:#5f2a2a;color:#fecaca}
-  label.cb{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
-  input[type="text"], textarea{width:100%;background:#0b1220;color:var(--text);border:1px solid #263244;border-radius:10px;padding:10px}
-  textarea{min-height:200px;resize:vertical}
-  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .muted{color:#9ca3af}
-  .stats{font-size:13px;color:#a5b4fc}
-  table{width:100%;border-collapse:separate;border-spacing:0 8px}
-  th,td{padding:10px 8px;text-align:left}
-  tr{background:#0b1220;border:1px solid #263244}
-  tr td:first-child{border-top-left-radius:8px;border-bottom-left-radius:8px}
-  tr td:last-child{border-top-right-radius:8px;border-bottom-right-radius:8px}
-  .rule-flags{color:#a1a1aa;font-size:12px}
-  .rule-actions{display:flex;gap:6px;justify-content:flex-end}
-  .tag{display:inline-block;background:#1f2937;border:1px solid #334155;border-radius:999px;padding:2px 8px;font-size:12px;margin-left:6px}
-  .tiny{font-size:12px;opacity:.8}
-
-  /* ===== 自定义弹窗（替代 <dialog>） ===== */
+  :root{--bg:#0f172a;--card:#111827;--text:#e5e7eb}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,Segoe UI,Roboto}
+  header{padding:18px 20px;border-bottom:1px solid #1e293b}h1{margin:0 0 6px;font-size:18px}.desc{opacity:.8;font-size:13px}
+  main{padding:14px 18px;display:grid;gap:14px}.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{background:#0b1220;border:1px solid #263244;color:#e5e7eb;padding:8px 12px;border-radius:10px;cursor:pointer}
+  .btn:hover{background:#0d1528}.btn.green{background:#12301f;border-color:#255f3f;color:#c7f9cc}.btn.red{background:#2a1111;border-color:#5f2a2a;color:#fecaca}
+  label.cb{display:inline-flex;align-items:center;gap:6px;user-select:none}
+  input[type="text"],textarea{width:100%;background:#0b1220;color:#e5e7eb;border:1px solid #263244;border-radius:10px;padding:10px}
+  textarea{min-height:200px;resize:vertical}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  table{width:100%;border-collapse:separate;border-spacing:0 8px}th,td{padding:10px 8px;text-align:left}
+  tr{background:#0b1220;border:1px solid #263244}tr td:first-child{border-top-left-radius:8px;border-bottom-left-radius:8px}
+  tr td:last-child{border-top-right-radius:8px;border-bottom-right-radius:8px}.tiny{font-size:12px;opacity:.8}.stats{font-size:13px;color:#a5b4fc}
   .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999}
-  .overlay.open{display:flex}
-  .modal{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:14px;max-width:560px;width:92%}
-  .modal h3{margin:0 0 12px}
+  .overlay.open{display:flex}.modal{background:#0b1220;border:1px solid #334155;border-radius:12px;padding:14px;max-width:560px;width:92%}
 </style>
 </head>
 <body>
 <header>
-  <h1>Math Delimiter Converter（HTML 版，兼容弹窗）</h1>
-  <div class="desc">把 $…$/$$…$$ 转为 \(…\)/\[…\]，修复标题、处理圆圈数字、并支持批量查找替换（规则本地保存）。</div>
+  <h1>Math Delimiter Converter（HTML 兼容版）</h1>
+  <div class="desc">$…$/$$…$$ → \(…\)/\[…\]；标题修复；圆圈数字智能包裹；批量查找替换（规则本地保存）。</div>
 </header>
 
 <main>
-  <!-- 选项 -->
   <section class="card">
-    <div class="row">
-      <strong>基础选项</strong>
-      <span class="tag">默认勾选：跳过代码 / 双换行 / 替换符号 / 圆圈数字</span>
-    </div>
     <div class="row">
       <label class="cb"><input type="checkbox" id="skipFence" checked> 跳过 fenced code（```…```）</label>
       <label class="cb"><input type="checkbox" id="skipInline" checked> 跳过内联代码（`…`）</label>
-      <label class="cb"><input type="checkbox" id="doubleNL" checked> 单换行 → 双换行</label>
-      <label class="cb"><input type="checkbox" id="mergeEq" checked> 启用 等号场景合并</label>
-      <label class="cb"><input type="checkbox" id="mergeGeneric" checked> 启用 兜底通用合并</label>
-      <label class="cb"><input type="checkbox" id="replaceSymbols" checked> 数学内：符号替换 + 空格→{}</label>
+      <label class="cb"><input type="checkbox" id="doubleNL" checked> 单换行→双换行</label>
+      <label class="cb"><input type="checkbox" id="mergeEq" checked> 等号场景合并</label>
+      <label class="cb"><input type="checkbox" id="mergeGeneric" checked> 通用合并</label>
+      <label class="cb"><input type="checkbox" id="replaceSymbols" checked> 数学内：符号替换+空格→{}</label>
       <label class="cb"><input type="checkbox" id="circled" checked> ①..⑳/⓪ → \textcircled{n}</label>
       <label class="cb"><input type="checkbox" id="removeSpaces"> 删除所有空白（保留换行）</label>
-      <label class="cb"><input type="checkbox" id="preserveHeadingSpace" checked> 删除空白时保留标题后的 1 格</label>
+      <label class="cb"><input type="checkbox" id="preserveHeadingSpace" checked> 删除空白时保留标题后 1 格</label>
     </div>
   </section>
 
-  <!-- 规则库 -->
   <section class="card">
     <div class="row">
       <strong>查找和替换（规则库）</strong>
-      <span class="tiny">仅含：查找、替换为、正则、忽略大小写（默认不勾选）、整词；规则存储在浏览器本地</span>
-      <button class="btn right" id="addRuleBtn">添加规则</button>
+      <button class="btn" id="addRuleBtn">添加规则</button>
       <button class="btn" id="runSelectedBtn">运行选中</button>
       <button class="btn" id="runAllBtn">全部运行</button>
       <button class="btn red" id="deleteSelectedBtn">删除选中</button>
@@ -86,27 +55,20 @@
     <table id="rulesTable">
       <thead>
         <tr style="background:transparent;border:none">
-          <th style="width:34px"></th>
-          <th>规则（查找 → 替换）</th>
-          <th style="width:160px">选项</th>
-          <th style="width:210px"></th>
+          <th style="width:34px"></th><th>规则（查找 → 替换）</th><th style="width:160px">选项</th><th style="width:210px"></th>
         </tr>
       </thead>
       <tbody></tbody>
     </table>
-    <div class="tiny muted" id="storeStatus"></div>
+    <div class="tiny" id="storeStatus"></div>
   </section>
 
-  <!-- 输入/输出 -->
   <section class="grid-2">
-    <div class="card">
-      <div class="row"><strong>输入</strong></div>
-      <textarea id="input"></textarea>
-    </div>
+    <div class="card"><strong>输入</strong><textarea id="input"></textarea></div>
     <div class="card">
       <div class="row">
         <strong>输出</strong>
-        <button class="btn right" id="convertBtn">转换</button>
+        <button class="btn" id="convertBtn">转换</button>
         <button class="btn green" id="copyBtn">复制输出</button>
         <button class="btn" id="swapBtn">交换输入/输出</button>
       </div>
@@ -116,24 +78,18 @@
   </section>
 </main>
 
-<!-- 自定义弹窗（添加/编辑规则） -->
+<!-- 自定义弹窗 -->
 <div class="overlay" id="ruleOverlay" aria-hidden="true">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <h3 id="dlgTitle">添加规则</h3>
     <form id="ruleForm">
-      <div class="row">
-        <label style="min-width:64px">查找：</label>
-        <input type="text" id="dlgFind" placeholder="要查找的内容（可为正则）" required />
-      </div>
-      <div class="row">
-        <label style="min-width:64px">替换为：</label>
-        <input type="text" id="dlgRepl" placeholder="替换内容（支持正则分组：$1、$2...）" />
-      </div>
+      <div class="row"><label style="min-width:64px">查找：</label><input type="text" id="dlgFind" required></div>
+      <div class="row"><label style="min-width:64px">替换为：</label><input type="text" id="dlgRepl"></div>
       <div class="row" style="margin-top:6px">
         <label class="cb"><input type="checkbox" id="dlgRegex"> 正则表达式</label>
         <label class="cb"><input type="checkbox" id="dlgICase"> 忽略大小写</label>
         <label class="cb"><input type="checkbox" id="dlgWhole"> 匹配整个单词</label>
-        <span class="right"></span>
+        <span style="flex:1"></span>
         <button type="button" class="btn" id="dlgCancel">取消</button>
         <button type="submit" class="btn green" id="dlgSave">保存</button>
       </div>
@@ -142,216 +98,139 @@
 </div>
 
 <script>
-/* ========================= 基础工具 ========================= */
-const $$ = sel => document.querySelector(sel);
+/* ===== 基础工具 ===== */
+const $ = sel => document.querySelector(sel);
+const $$ = $;                      /* 让 $ 与 $$ 都可用 */
 const on = (el, ev, fn) => el.addEventListener(ev, fn);
 const storageKey = 'convert_math_rules';
 const state = { storageOK: true };
-
 function escapeHtml(s){ return (s??'').replace(/[&<>"']/g, m=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
 
-/* localStorage 容错（部分浏览器/隐私模式可能禁用） */
-function loadRules(){
-  try { return JSON.parse(localStorage.getItem(storageKey)||'[]'); }
-  catch(e){ state.storageOK=false; return window.__RULES__ || []; }
-}
-function saveRules(rules){
-  try { localStorage.setItem(storageKey, JSON.stringify(rules)); state.storageOK=true; }
-  catch(e){ state.storageOK=false; window.__RULES__ = rules.slice(); }
-  updateStoreStatus();
-}
-function updateStoreStatus(){
-  const el = $('#storeStatus');
-  el.textContent = state.storageOK ? '规则已保存到浏览器 localStorage。' : '⚠️ 未能访问 localStorage，规则仅保存在内存，会在刷新后丢失。';
-}
+/* localStorage 容错 */
+function loadRules(){ try{ return JSON.parse(localStorage.getItem(storageKey)||'[]'); }catch(e){ state.storageOK=false; return window.__RULES__||[]; } }
+function saveRules(rules){ try{ localStorage.setItem(storageKey, JSON.stringify(rules)); state.storageOK=true; }catch(e){ state.storageOK=false; window.__RULES__=rules.slice(); } updateStoreStatus(); }
+function updateStoreStatus(){ $('#storeStatus').textContent = state.storageOK?'规则已保存到 localStorage。':'⚠️ 无法使用 localStorage，仅内存保存（刷新即丢失）。'; }
 
-/* 占位保护（代码块 / 行内代码） */
-const RGX_INLINE_CODE = /`[^`\n]*?`/g;
-const RGX_FENCE_CODE  = /```[\s\S]*?```/g;
-const PH_FENCE = i => `@@FENCE${i}@@`;
-const PH_INLINE = i => `@@CODE${i}@@`;
+/* 保护代码片段 */
+const RGX_INLINE_CODE=/`[^`\n]*?`/g, RGX_FENCE_CODE=/```[\s\S]*?```/g;
+const PH_FENCE=i=>`@@FENCE${i}@@`, PH_INLINE=i=>`@@CODE${i}@@`;
+function protectSegments(text, pf=true, pi=true){ const fences=[],inlines=[]; if(pf){text=text.replace(RGX_FENCE_CODE,m=>{fences.push(m);return PH_FENCE(fences.length-1)})} if(pi){text=text.replace(RGX_INLINE_CODE,m=>{inlines.push(m);return PH_INLINE(inlines.length-1)})} return {text,fences,inlines}; }
+function restoreSegments(text,fences,inlines){ text=text.replace(/@@CODE(\d+)@@/g,(_,i)=>inlines[+i]); text=text.replace(/@@FENCE(\d+)@@/g,(_,i)=>fences[+i]); return text; }
 
-function protectSegments(text, protectFence=true, protectInline=true){
-  const fences = [], inlines = [];
-  if (protectFence){
-    text = text.replace(RGX_FENCE_CODE, m => { fences.push(m); return PH_FENCE(fences.length-1); });
-  }
-  if (protectInline){
-    text = text.replace(RGX_INLINE_CODE, m => { inlines.push(m); return PH_INLINE(inlines.length-1); });
-  }
-  return {text, fences, inlines};
-}
-function restoreSegments(text, fences, inlines){
-  text = text.replace(/@@CODE(\d+)@@/g, (_,i)=> inlines[+i]);
-  text = text.replace(/@@FENCE(\d+)@@/g, (_,i)=> fences[+i]);
-  return text;
-}
-
-/* 合并/修复 */
+/* —— 兼容写法的正则（去掉 lookbehind） —— */
 const RGX_MERGE_EQ = /\$([^$\n]*?=)[ \t]*\n?[ \t]*\$\$([^\n]*?)\$\$/g;
-const RGX_MERGE_GENERIC = /(?<!\\)(?<!\$)\$([^$\n]*?)[ \t]*\n?[ \t]*\$\$([^\n]*?)\$\$(?!\$)/g;
-const RGX_FIX_HALF = /(?<!\\)\$\$([^$\n]*?)\$(?!\$)/g;
-const RGX_BLOCK = /(?<!\\)\$\$([\s\S]*?)\$\$(?!\$)/g;
-const RGX_INLINE = /(?<!\\)(?<!\$)\$([^$\n]+?)\$(?!\$)/g;
+const RGX_MERGE_GENERIC = /(^|[^\\$])\$([^$\n]*?)[ \t]*\n?[ \t]*\$\$([^\n]*?)\$\$(?!\$)/g;
+const RGX_FIX_HALF = /(^|[^\\])\$\$([^$\n]*?)\$(?!\$)/g;
+const RGX_BLOCK    = /(^|[^\\])\$\$([\s\S]*?)\$\$(?!\$)/g;
+const RGX_INLINE   = /(^|[^\\$])\$([^$\n]+?)\$(?!\$)/g;
 
-/* 标题修复 */
-const RGX_HEADING_LINE = /^([ ]{0,3})([# \t]{2,})(.*)$/gm;
+/* 标题 & 数学环境 */
+const RGX_HEADING_LINE=/^([ ]{0,3})([# \t]{2,})(.*)$/gm;
+const MAP_LATEX={"\\div":"÷","\\times":"×","\\ast":"*","\\leqslant":"≤","\\geqslant":"≥","\\neq":"≠","\\leq":"≤","\\geq":"≥","\\pm":"±"};
+const RGX_LATEX_CMD=/\\(div|times|ast|leqslant|geqslant|neq|leq|geq|pm)\b/g;
+const RGX_MATH_ENV=/(\\\([^]*?\\\))|(\\\[[\s\S]*?\\\])/g;
+const RGX_WS_IN_MATH=/[ \t]+/g;
 
-/* 数学环境/符号替换/空格->{} */
-const MAP_LATEX = { "\\div":"÷","\\times":"×","\\ast":"*","\\leqslant":"≤","\\geqslant":"≥","\\neq":"≠","\\leq":"≤","\\geq":"≥","\\pm":"±" };
-const RGX_LATEX_CMD = /\\(div|times|ast|leqslant|geqslant|neq|leq|geq|pm)\b/g;
-const RGX_MATH_ENV = /(\\\([^]*?\\\))|(\\\[[\s\S]*?\\\])/g;
-const RGX_WS_IN_MATH = /[ \t]+/g;
-
-/* 圆圈数字处理 */
-const RGX_CIRCLED = /[\u2460-\u2473\u24EA]/g;
-const RGX_BARE_TEXTCIRCLED = /\\textcircled\{(\d{1,2}|0)\}/g;
-const CIRCLED_MAP = (()=>{ const m={}; for(let i=0;i<20;i++) m[String.fromCharCode(0x2460+i)]=String(i+1); m["\u24EA"]="0"; return m; })();
+/* 圆圈数字 */
+const RGX_CIRCLED=/[\u2460-\u2473\u24EA]/g, RGX_BARE_TEXTCIRCLED=/\\textcircled\{(\d{1,2}|0)\}/g;
+const CIRCLED_MAP=(()=>{const m={};for(let i=0;i<20;i++)m[String.fromCharCode(0x2460+i)]=String(i+1);m["\u24EA"]="0";return m;})();
 
 /* 删除空白（保留换行） */
-const RGX_WS_EXCEPT_NL = /[^\S\n]+/g;
-const HEADING_ONE_SPACE_PH = '@@HS@@';
-const RGX_HEADING_AFTER = /^([ ]{0,3})(#{2,4})[ \t]+/gm;
+const RGX_WS_EXCEPT_NL=/[^\S\n]+/g, HEADING_ONE_SPACE_PH='@@HS@@', RGX_HEADING_AFTER=/^([ ]{0,3})(#{2,4})[ \t]+/gm;
 
-/* 步骤函数（与之前相同，略注释以缩短） */
 function fixHeadings(text){
   let count=0;
-  const out = text.replace(RGX_HEADING_LINE, (m,indent,raw,rest)=>{
-    const marker = raw.replace(/[ \t]/g,'');
-    const n = (marker.match(/#/g)||[]).length;
-    if (n<2 || n>4) return (indent+raw+rest).trimEnd();
-    const restClean = rest.trim();
-    const rep = indent + '#'.repeat(n) + (restClean?(' '+restClean):'');
-    if (rep !== m.trimEnd()) count++;
-    return rep;
+  const out=text.replace(RGX_HEADING_LINE,(m,indent,raw,rest)=>{
+    const marker=raw.replace(/[ \t]/g,''); const n=(marker.match(/#/g)||[]).length;
+    if(n<2||n>4) return (indent+raw+rest).trimEnd();
+    const rep=indent+'#'.repeat(n)+(rest.trim()?(' '+rest.trim()):''); if(rep!==m.trimEnd()) count++; return rep;
   });
-  return {text:out, count};
+  return {text:out,count};
 }
 function processMathEnv(text){
-  let cmdCount=0, wsCount=0;
-  const out = text.replace(RGX_MATH_ENV, seg=>{
-    seg = seg.replace(RGX_LATEX_CMD, (_,name)=>{ cmdCount++; return MAP_LATEX['\\'+name] || _; });
-    seg = seg.replace(RGX_WS_IN_MATH, ws=>{ wsCount += ws.length; return '{}'.repeat(ws.length); });
+  let cmdCount=0,wsCount=0;
+  const out=text.replace(RGX_MATH_ENV,seg=>{
+    seg=seg.replace(RGX_LATEX_CMD,(_,name)=>{cmdCount++;return MAP_LATEX['\\'+name]||_});
+    seg=seg.replace(RGX_WS_IN_MATH,ws=>{wsCount+=ws.length;return '{}'.repeat(ws.length)});
     return seg;
   });
-  return {text:out, cmdCount, wsCount};
+  return {text:out,cmdCount,wsCount};
 }
 function replaceCircledNumbers(text){
-  let count=0;
-  const parts=[]; let last=0; let m;
-  while ((m = RGX_MATH_ENV.exec(text)) !== null){
-    const s=m.index, e=RGX_MATH_ENV.lastIndex;
-    let non = text.slice(last, s);
-    non = non.replace(RGX_BARE_TEXTCIRCLED, (_,inner)=>{ count++; return `\\(\\textcircled{${inner}}\\)`; });
-    non = non.replace(RGX_CIRCLED, ch=>{ count++; return `\\(\\textcircled{${CIRCLED_MAP[ch]}}\\)`; });
+  let count=0; const parts=[]; let last=0,m;
+  while((m=RGX_MATH_ENV.exec(text))!==null){
+    const s=m.index,e=RGX_MATH_ENV.lastIndex;
+    let non=text.slice(last,s);
+    non=non.replace(RGX_BARE_TEXTCIRCLED,(_,inner)=>{count++;return `\\(\\textcircled{${inner}}\\)`});
+    non=non.replace(RGX_CIRCLED,ch=>{count++;return `\\(\\textcircled{${CIRCLED_MAP[ch]}}\\)`});
     parts.push(non);
-    let mathSeg = m[0].replace(RGX_CIRCLED, ch=>{ count++; return `\\textcircled{${CIRCLED_MAP[ch]}}`; });
-    parts.push(mathSeg);
-    last = e;
+    let mathSeg=m[0].replace(RGX_CIRCLED,ch=>`\\textcircled{${CIRCLED_MAP[ch]}}`);
+    count+= (m[0].match(RGX_CIRCLED)||[]).length;
+    parts.push(mathSeg); last=e;
   }
-  let tail = text.slice(last);
-  tail = tail.replace(RGX_BARE_TEXTCIRCLED, (_,inner)=>{ count++; return `\\(\\textcircled{${inner}}\\)`; });
-  tail = tail.replace(RGX_CIRCLED, ch=>{ count++; return `\\(\\textcircled{${CIRCLED_MAP[ch]}}\\)`; });
-  parts.push(tail);
-  return {text:parts.join(''), count};
+  let tail=text.slice(last);
+  tail=tail.replace(RGX_BARE_TEXTCIRCLED,(_,inner)=>{count++;return `\\(\\textcircled{${inner}}\\)`});
+  tail=tail.replace(RGX_CIRCLED,ch=>{count++;return `\\(\\textcircled{${CIRCLED_MAP[ch]}}\\)`});
+  parts.push(tail); return {text:parts.join(''),count};
 }
-function removeAllSpacesKeepNewlines(text, preserveHeadingSpace=true){
-  let removed=0, t=text;
-  if (preserveHeadingSpace){ t = t.replace(RGX_HEADING_AFTER, (_,a,b)=> `${a}${b}${HEADING_ONE_SPACE_PH}`); }
-  t = t.replace(RGX_WS_EXCEPT_NL, m=>{ removed += m.length; return ''; });
-  if (preserveHeadingSpace) t = t.replaceAll(HEADING_ONE_SPACE_PH, ' ');
-  return {text:t, removed};
+function removeAllSpacesKeepNewlines(text,preserveHeadingSpace=true){
+  let removed=0,t=text;
+  if(preserveHeadingSpace){ t=t.replace(RGX_HEADING_AFTER,(_,a,b)=>`${a}${b}${HEADING_ONE_SPACE_PH}`); }
+  t=t.replace(RGX_WS_EXCEPT_NL,m=>{removed+=m.length;return ''});
+  if(preserveHeadingSpace){ t=t.split(HEADING_ONE_SPACE_PH).join(' '); }
+  return {text:t,removed};
 }
-function normalizeDoubleNewlines(s){
-  return s.replace(/\r\n?/g, '\n').replace(/\n\n/g,'@@NL@@').replace(/\n/g,'\n\n').replace(/@@NL@@/g,'\n\n');
-}
+function normalizeDoubleNewlines(s){ return s.replace(/\r\n?/g,'\n').replace(/\n\n/g,'@@NL@@').replace(/\n/g,'\n\n').replace(/@@NL@@/g,'\n\n'); }
 
-/* 单条/批量查找替换（忽略大小写默认 false） */
-function applyFindReplace(text, find, repl, isRegex, ignoreCase, wholeWord){
-  if (!find) return {text, n:0};
-  let flags = ignoreCase ? 'gi' : 'g';
-  let pat;
-  if (isRegex){ pat = wholeWord ? `\\b(?:${find})\\b` : find; }
-  else{
-    pat = find.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    if (wholeWord) pat = `\\b${pat}\\b`;
-  }
-  let n=0;
-  const rx = new RegExp(pat, flags);
-  const out = text.replace(rx, _ => { n++; return repl; });
-  return {text:out, n};
+/* 查找替换（忽略大小写默认 false） */
+function applyFindReplace(text,find,repl,isRegex,ignoreCase,wholeWord){
+  if(!find) return {text,n:0};
+  let flags=ignoreCase?'gi':'g'; let pat;
+  if(isRegex){ pat=wholeWord?`\\b(?:${find})\\b`:find; }
+  else{ pat=find.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); if(wholeWord) pat=`\\b${pat}\\b`; }
+  let n=0; const rx=new RegExp(pat,flags); const out=text.replace(rx,_=>{n++;return repl}); return {text:out,n};
 }
-function applyBatchRules(text, rules){
-  let total=0, out=text;
-  for (const r of rules){
-    const {text:t, n} = applyFindReplace(out, r.find||'', r.repl||'', !!r.regex, !!r.ignore_case, !!r.whole);
-    total += n; out=t;
-  }
-  return {text:out, total};
-}
+function applyBatchRules(text,rules){ let total=0,out=text; for(const r of rules){ const {text:t,n}=applyFindReplace(out,r.find||'',r.repl||'',!!r.regex,!!r.ignore_case,!!r.whole); total+=n; out=t;} return {text:out,total}; }
 
 /* 主转换 */
-function convertContent(src, opts, rules){
-  let t = src.replace(/\r\n?/g, '\n');
-  const ph = protectSegments(t, opts.skipFence, opts.skipInline);
+function convertContent(src,opts,rules){
+  let t=src.replace(/\r\n?/g,'\n');
+  const ph=protectSegments(t,opts.skipFence,opts.skipInline);
+  let stats={headings_fixed:0,fixed_half:0,merge_eq:0,merge_generic:0,block:0,inline:0,latex_symbol_replaced:0,math_spaces_to_braces:0,circled_replaced:0,spaces_removed:0,batch_find_replaced:0};
 
-  let stats = {headings_fixed:0,fixed_half:0,merge_eq:0,merge_generic:0,block:0,inline:0,
-               latex_symbol_replaced:0,math_spaces_to_braces:0,circled_replaced:0,
-               spaces_removed:0,batch_find_replaced:0};
+  let rH=fixHeadings(ph.text); t=rH.text; stats.headings_fixed=rH.count;
+  t=t.replace(RGX_FIX_HALF,(_,p,inner)=>{stats.fixed_half++;return `${p}$$${inner}$$`});
 
-  let rH = fixHeadings(ph.text); t = rH.text; stats.headings_fixed = rH.count;
-  t = t.replace(RGX_FIX_HALF, (_,$1)=>{ stats.fixed_half++; return `$$${$1}$$`; });
+  if(opts.mergeEq){ while(true){ const before=t; t=t.replace(RGX_MERGE_EQ,(_,$1,$2)=>{stats.merge_eq++;return `$${$1}${$2}$`}); if(t===before) break; } }
+  if(opts.mergeGeneric){ while(true){ const before=t; t=t.replace(RGX_MERGE_GENERIC,(_,p,inline,blk)=>{stats.merge_generic++;return `${p}$${inline}${blk}$`}); if(t===before) break; } }
 
-  if (opts.mergeEq){
-    while (true){ const before=t; t=t.replace(RGX_MERGE_EQ, (_,$1,$2)=>{ stats.merge_eq++; return `$${$1}${$2}$`; }); if (t===before) break; }
-  }
-  if (opts.mergeGeneric){
-    while (true){ const before=t; t=t.replace(RGX_MERGE_GENERIC, (_,$1,$2)=>{ stats.merge_generic++; return `$${$1}${$2}$`; }); if (t===before) break; }
-  }
+  t=t.replace(RGX_BLOCK,(_,p,inner)=>{stats.block++;return `${p}\\[${inner}\\]`});
+  t=t.replace(RGX_INLINE,(_,p,inner)=>{stats.inline++;return `${p}\\(${inner}\\)`});
 
-  t = t.replace(RGX_BLOCK, (_,$1)=>{ stats.block++; return `\\[${$1}\\]`; });
-  t = t.replace(RGX_INLINE, (_,$1)=>{ stats.inline++; return `\\(${$1}\\)`; });
+  if(opts.replaceSymbols){ const r2=processMathEnv(t); t=r2.text; stats.latex_symbol_replaced=r2.cmdCount; stats.math_spaces_to_braces=r2.wsCount; }
+  if(opts.circled){ const r3=replaceCircledNumbers(t); t=r3.text; stats.circled_replaced=r3.count; }
+  if(rules&&rules.length){ const r=applyBatchRules(t,rules); t=r.text; stats.batch_find_replaced=r.total; }
+  if(opts.removeSpaces){ const r4=removeAllSpacesKeepNewlines(t,opts.preserveHeadingSpace); t=r4.text; stats.spaces_removed=r4.removed; }
 
-  if (opts.replaceSymbols){
-    const r2 = processMathEnv(t); t = r2.text; stats.latex_symbol_replaced = r2.cmdCount; stats.math_spaces_to_braces = r2.wsCount;
-  }
-  if (opts.circled){
-    const r3 = replaceCircledNumbers(t); t = r3.text; stats.circled_replaced = r3.count;
-  }
-  if (rules && rules.length){
-    const r = applyBatchRules(t, rules); t = r.text; stats.batch_find_replaced = r.total;
-  }
-  if (opts.removeSpaces){
-    const r4 = removeAllSpacesKeepNewlines(t, opts.preserveHeadingSpace); t = r4.text; stats.spaces_removed = r4.removed;
-  }
-
-  t = restoreSegments(t, ph.fences, ph.inlines);
-  if (opts.doubleNL) t = normalizeDoubleNewlines(t);
-  return {text:t, stats};
+  t=restoreSegments(t,ph.fences,ph.inlines);
+  if(opts.doubleNL) t=normalizeDoubleNewlines(t);
+  return {text:t,stats};
 }
 
-/* ========================= 规则库（UI + 存储） ========================= */
-let RULES = loadRules();
+/* 规则库 UI + 存储 */
+let RULES = loadRules();                    /* ← 只定义一次 */
 const rulesTbody = $('#rulesTable tbody');
-function flagsStr(r){
-  const tags=[]; if (r.regex) tags.push('[re]'); if (r.ignore_case) tags.push('[ic]'); if (r.whole) tags.push('[ww]'); return tags.join(' ');
-}
+
+function flagsStr(r){ const tags=[]; if(r.regex) tags.push('[re]'); if(r.ignore_case) tags.push('[ic]'); if(r.whole) tags.push('[ww]'); return tags.join(' '); }
 function renderRules(){
-  rulesTbody.innerHTML = '';
-  if (!RULES.length){
-    const tr = document.createElement('tr');
-    tr.innerHTML = `<td></td><td class="muted">（暂无规则）</td><td></td><td></td>`;
-    rulesTbody.appendChild(tr);
-    return;
-  }
-  RULES.forEach((r, idx)=>{
-    const tr = document.createElement('tr');
-    tr.dataset.idx = idx;
-    tr.innerHTML = `
-      <td><input type="checkbox" class="rule-check"></td>
-      <td><span class="rule-disp">${escapeHtml(r.find||'')} <span class="muted">→</span> ${escapeHtml(r.repl||'')}</span></td>
-      <td class="rule-flags">${flagsStr(r)}</td>
-      <td class="rule-actions">
+  rulesTbody.innerHTML='';
+  if(!RULES.length){ const tr=document.createElement('tr'); tr.innerHTML='<td></td><td class="tiny">（暂无规则）</td><td></td><td></td>'; rulesTbody.appendChild(tr); return; }
+  RULES.forEach((r,idx)=>{
+    const tr=document.createElement('tr'); tr.dataset.idx=idx;
+    tr.innerHTML=`<td><input type="checkbox" class="rule-check"></td>
+      <td>${escapeHtml(r.find||'')} <span class="tiny">→</span> ${escapeHtml(r.repl||'')}</td>
+      <td>${flagsStr(r)}</td>
+      <td style="display:flex;gap:6px;justify-content:flex-end">
         <button class="btn" data-act="run">运行</button>
         <button class="btn" data-act="edit">编辑</button>
         <button class="btn red" data-act="del">删除</button>
@@ -359,133 +238,40 @@ function renderRules(){
     rulesTbody.appendChild(tr);
   });
 }
-function getSelectedRuleIndices(){
-  const idxs=[];
-  [...rulesTbody.querySelectorAll('tr')].forEach((tr,i)=>{
-    const cb = tr.querySelector('.rule-check');
-    if (cb && cb.checked) idxs.push(+tr.dataset.idx);
-  });
-  return idxs;
+function getSelectedRuleIndices(){ const idxs=[]; rulesTbody.querySelectorAll('tr').forEach(tr=>{ const cb=tr.querySelector('.rule-check'); if(cb&&cb.checked) idxs.push(+tr.dataset.idx); }); return idxs; }
+function selectAllRules(sel){ rulesTbody.querySelectorAll('.rule-check').forEach(cb=>cb.checked=sel); }
+function openRulePanel(rule,onSave,title='添加规则'){
+  $('#dlgTitle').textContent=title; $('#dlgFind').value=rule?.find||''; $('#dlgRepl').value=rule?.repl||'';
+  $('#dlgRegex').checked=!!rule?.regex; $('#dlgICase').checked=!!rule?.ignore_case; $('#dlgWhole').checked=!!rule?.whole;
+  const ov=$('#ruleOverlay'); ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
+  $('#ruleForm').onsubmit=(e)=>{ e.preventDefault(); const find=$('#dlgFind').value; if(!find){alert('“查找”不能为空');return;}
+    const r={find, repl:$('#dlgRepl').value, regex:$('#dlgRegex').checked, ignore_case:$('#dlgICase').checked, whole:$('#dlgWhole').checked};
+    onSave(r); closeRulePanel(); };
+  $('#dlgCancel').onclick=()=>closeRulePanel(); ov.onclick=(e)=>{ if(e.target===ov) closeRulePanel(); };
 }
-function selectAllRules(sel){ rulesTbody.querySelectorAll('.rule-check').forEach(cb=> cb.checked = sel); }
-function editRule(idx){ openRulePanel(RULES[idx], newR=>{ RULES[idx]=newR; saveRules(RULES); renderRules(); }, '编辑规则'); }
-function runRuleNow(idx){
-  const src = $('#input').value;
-  const r = RULES[idx];
-  const {text, n} = applyFindReplace(src, r.find||'', r.repl||'', !!r.regex, !!r.ignore_case, !!r.whole);
-  $('#output').value = text;
-  $('#stats').textContent = `规则已运行：替换 ${n}`;
-}
+function closeRulePanel(){ const ov=$('#ruleOverlay'); ov.classList.remove('open'); ov.setAttribute('aria-hidden','true'); $('#ruleForm').onsubmit=null; $('#dlgCancel').onclick=null; ov.onclick=null; }
+function editRule(idx){ openRulePanel(RULES[idx], (nr)=>{ RULES[idx]=nr; saveRules(RULES); renderRules(); }, '编辑规则'); }
+function runRuleNow(idx){ const src=$('#input').value; const r=RULES[idx]; const {text,n}=applyFindReplace(src,r.find||'',r.repl||'',!!r.regex,!!r.ignore_case,!!r.whole); $('#output').value=text; $('#stats').textContent=`规则已运行：替换 ${n}`; }
 function deleteRule(idx){ RULES.splice(idx,1); saveRules(RULES); renderRules(); }
-rulesTbody.addEventListener('click', e=>{
-  const btn = e.target.closest('button[data-act]'); if (!btn) return;
-  const tr = e.target.closest('tr'); const idx = +tr.dataset.idx;
-  const act = btn.dataset.act;
-  if (act==='edit') editRule(idx);
-  else if (act==='run') runRuleNow(idx);
-  else if (act==='del'){ if (confirm('确定删除该规则？')) deleteRule(idx); }
-});
-rulesTbody.addEventListener('dblclick', e=>{
-  const tr = e.target.closest('tr'); if (!tr || !('idx' in tr.dataset)) return;
-  editRule(+tr.dataset.idx);
-});
 
-/* ======= 自定义弹窗逻辑（替代 <dialog>） ======= */
-const ov = $('#ruleOverlay'), form = $('#ruleForm');
-function openRulePanel(rule, onSave, title='添加规则'){
-  $('#dlgTitle').textContent = title;
-  $('#dlgFind').value = rule?.find ?? '';
-  $('#dlgRepl').value = rule?.repl ?? '';
-  $('#dlgRegex').checked = !!rule?.regex;
-  $('#dlgICase').checked = !!rule?.ignore_case; // 默认不勾选
-  $('#dlgWhole').checked = !!rule?.whole;
-  ov.classList.add('open'); ov.setAttribute('aria-hidden','false');
-  setTimeout(()=> $('#dlgFind').focus(), 0);
+rulesTbody.addEventListener('click',e=>{ const btn=e.target.closest('button[data-act]'); if(!btn) return; const tr=e.target.closest('tr'); const idx=+tr.dataset.idx; const act=btn.dataset.act;
+  if(act==='run') runRuleNow(idx); else if(act==='edit') editRule(idx); else if(act==='del'){ if(confirm('确定删除该规则？')) deleteRule(idx); }});
+rulesTbody.addEventListener('dblclick',e=>{ const tr=e.target.closest('tr'); if(tr&&'idx' in tr.dataset) editRule(+tr.dataset.idx); });
 
-  form.onsubmit = (evt)=>{
-    evt.preventDefault();
-    const find = $('#dlgFind').value;
-    if (!find){ alert('“查找”不能为空'); return; }
-    const newR = {
-      find,
-      repl: $('#dlgRepl').value,
-      regex: $('#dlgRegex').checked,
-      ignore_case: $('#dlgICase').checked,  // 默认 false
-      whole: $('#dlgWhole').checked,
-    };
-    onSave(newR);
-    closeRulePanel();
-  };
-  $('#dlgCancel').onclick = ()=> closeRulePanel();
-  // 点击遮罩关闭
-  ov.onclick = (e)=>{ if (e.target === ov) closeRulePanel(); };
-}
-function closeRulePanel(){
-  ov.classList.remove('open'); ov.setAttribute('aria-hidden','true');
-  form.onsubmit = null; $('#dlgCancel').onclick = null; ov.onclick = null;
-}
+/* 转换/按钮 */
+function currentOptions(){ return {skipFence:$('#skipFence').checked, skipInline:$('#skipInline').checked, doubleNL:$('#doubleNL').checked, mergeEq:$('#mergeEq').checked, mergeGeneric:$('#mergeGeneric').checked, replaceSymbols:$('#replaceSymbols').checked, circled:$('#circled').checked, removeSpaces:$('#removeSpaces').checked, preserveHeadingSpace:$('#preserveHeadingSpace').checked}; }
+function convertNow(){ const src=$('#input').value; if(!src.trim()){ $('#stats').textContent='请输入要转换的文本。'; return; } const {text,stats}=convertContent(src,currentOptions(),RULES); $('#output').value=text; $('#stats').textContent=`完成：标题修复 ${stats.headings_fixed}；半闭合 ${stats.fixed_half}；等号合并 ${stats.merge_eq}；通用合并 ${stats.merge_generic}；块级→\\[\\] ${stats.block}；行内→\\(\\) ${stats.inline}；符号替换 ${stats.latex_symbol_replaced}；空格→{} ${stats.math_spaces_to_braces}；①..⑳ ${stats.circled_replaced}；批量替换 ${stats.batch_find_replaced}；删除空白 ${stats.spaces_removed}`; }
+on($('#addRuleBtn'),'click',()=>openRulePanel(null,(r)=>{RULES.push(r);saveRules(RULES);renderRules();}));
+on($('#runAllBtn'),'click',()=>{ if(!RULES.length){alert('暂无规则');return;} const src=$('#input').value; const r=applyBatchRules(src,RULES); $('#output').value=r.text; $('#stats').textContent=`全部运行完成：替换 ${r.total}`; });
+on($('#runSelectedBtn'),'click',()=>{ const idxs=getSelectedRuleIndices(); if(!idxs.length){alert('请先勾选规则');return;} const src=$('#input').value; const ordered=idxs.map(i=>RULES[i]); const r=applyBatchRules(src,ordered); $('#output').value=r.text; $('#stats').textContent=`已运行选中规则：替换 ${r.total}`; });
+on($('#deleteSelectedBtn'),'click',()=>{ const idxs=getSelectedRuleIndices().sort((a,b)=>b-a); if(!idxs.length) return; if(!confirm(`删除选中的 ${idxs.length} 条规则？`)) return; idxs.forEach(i=>RULES.splice(i,1)); saveRules(RULES); renderRules(); });
+on($('#selectAllBtn'),'click',()=>selectAllRules(true)); on($('#clearSelBtn'),'click',()=>selectAllRules(false));
+on($('#convertBtn'),'click',convertNow); on($('#copyBtn'),'click',()=>navigator.clipboard.writeText($('#output').value||'').then(()=>$('#stats').textContent='已复制'));
+on($('#swapBtn'),'click',()=>{ const a=$('#input').value,b=$('#output').value; $('#input').value=b; $('#output').value=a; });
 
-/* ========================= 转换/按钮行为 ========================= */
-function currentOptions(){
-  return {
-    skipFence: $('#skipFence').checked,
-    skipInline: $('#skipInline').checked,
-    doubleNL: $('#doubleNL').checked,
-    mergeEq: $('#mergeEq').checked,
-    mergeGeneric: $('#mergeGeneric').checked,
-    replaceSymbols: $('#replaceSymbols').checked,
-    circled: $('#circled').checked,
-    removeSpaces: $('#removeSpaces').checked,
-    preserveHeadingSpace: $('#preserveHeadingSpace').checked,
-  };
-}
-function convertNow(){
-  const src = $('#input').value;
-  if (!src.trim()){ $('#stats').textContent = '请输入要转换的文本。'; return; }
-  const {text, stats} = convertContent(src, currentOptions(), RULES);
-  $('#output').value = text;
-  $('#stats').textContent =
-    `完成：标题修复 ${stats.headings_fixed}；半闭合 ${stats.fixed_half}；等号合并 ${stats.merge_eq}；`+
-    `通用合并 ${stats.merge_generic}；块级→\\[\\] ${stats.block}；行内→\\(\\) ${stats.inline}；`+
-    `符号替换 ${stats.latex_symbol_replaced}；空格→{} ${stats.math_spaces_to_braces}；`+
-    `①..⑳ ${stats.circled_replaced}；批量替换 ${stats.batch_find_replaced}；删除空白 ${stats.spaces_removed}`;
-}
-
-/* 事件绑定 */
-on($('#addRuleBtn'),'click',()=> openRulePanel(null, (r)=>{ RULES.push(r); saveRules(RULES); renderRules(); }));
-on($('#runAllBtn'),'click', ()=>{
-  if (!RULES.length){ alert('暂无规则'); return; }
-  const src = $('#input').value;
-  const r = applyBatchRules(src, RULES);
-  $('#output').value = r.text;
-  $('#stats').textContent = `全部运行完成：替换 ${r.total}`;
-});
-on($('#runSelectedBtn'),'click', ()=>{
-  const idxs = getSelectedRuleIndices();
-  if (!idxs.length){ alert('请先勾选规则'); return; }
-  const src = $('#input').value;
-  const ordered = idxs.map(i=> RULES[i]);
-  const r = applyBatchRules(src, ordered);
-  $('#output').value = r.text;
-  $('#stats').textContent = `已运行选中规则：替换 ${r.total}`;
-});
-on($('#deleteSelectedBtn'),'click', ()=>{
-  const idxs = getSelectedRuleIndices().sort((a,b)=>b-a);
-  if (!idxs.length) return;
-  if (!confirm(`删除选中的 ${idxs.length} 条规则？`)) return;
-  idxs.forEach(i=> RULES.splice(i,1));
-  saveRules(RULES); renderRules();
-});
-on($('#selectAllBtn'),'click', ()=> selectAllRules(true));
-on($('#clearSelBtn'),'click', ()=> selectAllRules(false));
-on($('#convertBtn'),'click', convertNow);
-on($('#copyBtn'),'click', ()=>{ navigator.clipboard.writeText($('#output').value||'').then(()=>{ $('#stats').textContent='已复制到剪贴板'; }); });
-on($('#swapBtn'),'click', ()=>{ const a=$('#input').value, b=$('#output').value; $('#input').value=b; $('#output').value=a; });
-
-/* 初始渲染与示例 */
+/* 初始化（不再重复声明 RULES） */
 renderRules(); updateStoreStatus();
-$('#input').value =
-`##标题紧跟文字
+$('#input').value=`##标题紧跟文字
 示例①：在数学外的 ⑳ 与 \\textcircled{3} 应自动包上 \\( \\)
 
 设 L 为圆周 $ x^{2} + y^{2} = 9 $, 则
